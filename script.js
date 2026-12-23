@@ -189,3 +189,27 @@ function calculateBill(price, quantity) {
 function showMessage() {
     console.log("Order placed successfully!");
 }
+
+
+
+// MODULE 3: JAVASCRIPT EVENTS
+
+// 1. MOUSE EVENTS
+
+const mouseButton = document.getElementById("mouseButton");
+const mouseResult = document.getElementById("mouseResult");
+
+mouseButton.addEventListener("click", function () {
+    mouseResult.textContent = "Mouse clicked!";
+});
+
+mouseButton.addEventListener("mouseover", function () {
+    mouseResult.textContent = "Mouse is over the button!";
+});
+
+mouseButton.addEventListener("mouseout", function () {
+    mouseResult.textContent = "Mouse moved away!";
+});
+
+
+
