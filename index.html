@@ -1,61 +1,242 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Campus Canteen</title>
-        <link rel="stylesheet" href="style.css">
-        <script src="script.js" defer></script>
-    </head>
-    <body>
-        <h1>RGUKT Campus Canteen</h1>
-        <h2>JavaScript Variables and Scope</h2>
-        <button onclick="exploreVariableScope()">Explore Variable Scope</button>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Canteen Ordering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Campus Canteen</h1>
+        <p>Fresh Food, Happy Students!</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#module1">Variables</a>
+            <a href="#module2">Functions</a>
+            <a href="#module3">Events</a>
+            <a href="#module4">Event Triggers</a>
+            <a href="#module5">Popups</a>
+            <a href="#menu">Food Menu</a>
+        </nav>
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="welcome">
+        <h2>Welcome to RGUKT Campus Canteen</h2>
+        <p>Explore our JavaScript-powered interactive canteen.</p>
+    </section>
+
+
+    <main>
+
+        <!-- MODULE 1 -->
+        <section id="module1" class="module">
+            <h3>1. JavaScript Variables & Scope</h3>
+            <p>Demonstration of var, let, const and different scopes</p>
+
+            <button id="scopeBtn">Explore Variable Scope</button>
+
+            <div id="scopeOutput" class="output"></div>
+        </section>
+
+
+        <!-- MODULE 2 -->
+        <section id="module2" class="module">
+            <h3>2. JavaScript Functions</h3>
+            <p>Different types of JavaScript functions</p>
+
+            <button id="declarationBtn">Function Declaration</button>
+            <button id="expressionBtn">Function Expression</button>
+            <button id="arrowBtn">Arrow Function</button>
+            <button id="anonymousBtn">Anonymous Function</button>
+            <button id="iifeBtn">Execute IIFE</button>
+
+            <div id="functionOutput" class="output"></div>
+        </section>
+
+
+        <!-- MODULE 3 -->
+        <section id="module3" class="module">
+            <h3>3. JavaScript Events</h3>
+
+            <div id="mouseBox">
+                Mouse Events - Click / Double Click / Hover
+            </div>
+
+            <p id="mouseOutput" class="output"></p>
+
+            <input
+                type="text"
+                id="keyboardInput"
+                placeholder="Type something to test keyboard events">
+
+            <p id="keyboardOutput" class="output"></p>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search food items">
+
+            <p id="searchOutput" class="output"></p>
+
+            <form id="demoForm">
+                <input
+                    type="text"
+                    id="demoName"
+                    placeholder="Enter your name"
+                    required>
+
+                <select id="foodCategory">
+                    <option value="">Select Food Category</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Drinks">Drinks</option>
+                </select>
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <p id="formOutput" class="output"></p>
+        </section>
+
+
+        <!-- MODULE 4 -->
+        <section id="module4" class="module">
+            <h3>4. JavaScript Event Triggers</h3>
+
+            <button id="domEventBtn">DOM Event</button>
+            <button id="listenerBtn">Add Item</button>
+            <button id="autoAddBtn">Auto Add to Cart</button>
+            <button id="removeListenerBtn">Remove Event Listener</button>
+            <button id="dispatchBtn">Dispatch Event</button>
+            <button id="customEventBtn">Generate Custom Event</button>
+
+            <p id="listenerOutput" class="output"></p>
+            <p id="triggerOutput" class="output"></p>
+
+            <button id="actualAddBtn" class="hidden">
+                Add Sample Food
+            </button>
+        </section>
+
+
+        <!-- MODULE 5 -->
+        <section id="module5" class="module">
+            <h3>5. JavaScript Popup Boxes</h3>
+
+            <button id="alertBtn">Alert Box</button>
+            <button id="confirmBtn">Confirm Order</button>
+            <button id="promptBtn">Enter Customer Name</button>
+
+            <p id="confirmOutput" class="output"></p>
+            <p id="customerOutput" class="output"></p>
+        </section>
+
+
+        <!-- MODULE 6 -->
+        <section id="menu" class="module">
+            <h3>6. Food Menu & Shopping Cart</h3>
+
+            <div class="food-grid">
+
+                <div class="food-card">
+                    <div class="food-icon">🍚</div>
+                    <h4>Veg Fried Rice</h4>
+                    <p>₹80</p>
+                    <button class="add-cart-btn"
+                        data-name="Veg Fried Rice"
+                        data-price="80">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-icon">🍗</div>
+                    <h4>Chicken Biryani</h4>
+                    <p>₹150</p>
+                    <button class="add-cart-btn"
+                        data-name="Chicken Biryani"
+                        data-price="150">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-icon">🥞</div>
+                    <h4>Masala Dosa</h4>
+                    <p>₹60</p>
+                    <button class="add-cart-btn"
+                        data-name="Masala Dosa"
+                        data-price="60">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-icon">🥪</div>
+                    <h4>Sandwich</h4>
+                    <p>₹50</p>
+                    <button class="add-cart-btn"
+                        data-name="Sandwich"
+                        data-price="50">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-icon">🥤</div>
+                    <h4>Fresh Juice</h4>
+                    <p>₹40</p>
+                    <button class="add-cart-btn"
+                        data-name="Fresh Juice"
+                        data-price="40">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- SHOPPING CART -->
+            <div id="cart" class="cart">
+                <h3>Shopping Cart</h3>
+
+                <div id="cartItems">
+                    Your cart is empty.
+                </div>
+
+                <div class="bill">
+                    <p>Subtotal: <span id="subtotal">₹0.00</span></p>
+                    <p>GST (5%): <span id="gst">₹0.00</span></p>
+                    <p>Discount (10%): <span id="discount">₹0.00</span></p>
+                    <h3>Final Total: <span id="finalTotal">₹0.00</span></h3>
+                </div>
+
+                <button id="placeOrderBtn" class="order-btn">
+                    Place Order
+                </button>
+
+                <p id="orderOutput" class="output"></p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Campus Canteen | All Rights Reserved</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
 </html>
-
-
-<!-- MODULE 2: JAVASCRIPT FUNCTIONS -->
-<section id="module2">
-
-    <h2> JavaScript Functions</h2>
-
-    <!-- Function Declaration -->
-    <h3>1. Function Declaration</h3>
-    <button onclick="showMessage()">
-        Call Function Declaration
-    </button>
-
-    <!-- Function Expression -->
-    <h3>2. Function Expression</h3>
-    <button onclick="showFunctionExpression()">
-        Call Function Expression
-    </button>
-
-    <!-- Arrow Function -->
-    <h3>3. Arrow Function</h3>
-    <button onclick="showArrowFunction()">
-        Call Arrow Function
-    </button>
-
-    <!-- Anonymous Function -->
-    <h3>4. Anonymous Function</h3>
-    <button id="anonymousDemoButton">
-        Call Anonymous Function
-    </button>
-
-    <!-- IIFE -->
-    <h3>5. IIFE Function</h3>
-    <button onclick="runIIFE()">
-        Run IIFE
-    </button>
-
-    <!-- Parameters and Return -->
-    <h3>6. Function with Parameters and Return</h3>
-    <button onclick="showCalculation()">
-        Calculate Total
-    </button>
-
-    <p id="functionResult">
-        Function results will appear here.
-    </p>
-
-</section>
