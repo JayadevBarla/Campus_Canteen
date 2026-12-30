@@ -7,6 +7,32 @@
     <title>Campus Bites | Food Ordering</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+
+<!-- Hover.css -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+
+<!-- AOS CSS -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<!-- JavaScript Libraries -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.8.0/countUp.umd.min.js"></script>
+
+<!-- Your JavaScript -->
+<script defer src="script.js"></script>
+
 </head>
 <body>
 
@@ -27,18 +53,55 @@
 
     <!-- Main Banner -->
     <main>
+
         <section class="hero" id="home">
+
+            <div id="particles-js"></div>
+
             <div class="hero-content">
                 <p class="tagline">FRESH FOOD • HAPPY MOOD</p>
-                <h1>Hungry? We've got<br>you covered!</h1>
+
+                <h1>Welcome to CampusBites!</h1>
+
+                <h2 class="animated-text">
+                    <span id="typed-text"></span>
+                </h2>
+
                 <p>
                     Delicious food from your campus canteen,
                     delivered fresh and fast.
                 </p>
-                <a href="#menu" class="hero-button">Explore Menu</a>
+
+                <a href="#menu" class="hero-button hvr-grow">
+                    Explore Menu
+                </a>
             </div>
+
             <div class="hero-emoji">🍔🍕</div>
+
         </section>
+
+
+        <section class="stats-section" data-aos="fade-up">
+
+            <div class="stat-box">
+                <h2 id="foodCounter">0</h2>
+                <p>Delicious Food Items</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>100%</h2>
+                <p>Fresh Food</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>Happy Eating</p>
+            </div>
+
+        </section>
+
+        
 
         <!-- Categories -->
         <section class="categories-section">

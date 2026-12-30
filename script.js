@@ -134,6 +134,7 @@ function displayFoodMenu() {
         const foodCard = document.createElement("div");
 
         foodCard.className = "food-card";
+        foodCard.setAttribute("data-aos", "fade-up");
 
         foodCard.innerHTML = `
             <div class="food-image">
@@ -155,7 +156,7 @@ function displayFoodMenu() {
                     </span>
 
                     <button
-                        class="add-button"
+                        class="add-button hvr-grow"
                         data-food-id="${food.id}">
                         ADD +
                     </button>
@@ -167,6 +168,24 @@ function displayFoodMenu() {
 
         foodMenuContainer.appendChild(foodCard);
     });
+
+    // Vanilla Tilt.js
+if (window.VanillaTilt) {
+    VanillaTilt.init(
+        document.querySelectorAll(".food-card"),
+        {
+            max: 12,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        }
+    );
+}
+
+// Refresh AOS for newly displayed cards
+if (window.AOS) {
+    AOS.refresh();
+}
 }
 
 
@@ -638,3 +657,213 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("CampusBites is ready!");
 
 });
+
+
+// ==========================================
+// SEVEN JAVASCRIPT LIBRARIES
+// ==========================================
+
+// 1. TYPED.JS
+
+function initializeTyped() {
+
+    if (window.Typed) {
+
+        new Typed("#typed-text", {
+            strings: [
+                "Order Your Favourite Food!",
+                "Fresh Food, Happy Campus!",
+                "Delicious Food Every Day!"
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 1500,
+            loop: true
+        });
+
+    }
+}
+
+
+// 2. PARTICLES.JS
+
+function initializeParticles() {
+
+    if (window.particlesJS) {
+
+        particlesJS("particles-js", {
+
+            particles: {
+                number: {
+                    value: 45,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+
+                color: {
+                    value: "#fc8019"
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.5
+                },
+
+                size: {
+                    value: 3,
+                    random: true
+                },
+
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#fc8019",
+                    opacity: 0.3,
+                    width: 1
+                },
+
+                move: {
+                    enable: true,
+                    speed: 2
+                }
+            },
+
+            interactivity: {
+                detect_on: "canvas",
+
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    }
+                },
+
+                modes: {
+                    grab: {
+                        distance: 140
+                    },
+
+                    push: {
+                        particles_nb: 3
+                    }
+                }
+            },
+
+            retina_detect: true
+
+        });
+
+    }
+}
+
+
+// 3. VANILLA TILT.JS
+// Initialized whenever food cards are rendered
+// inside displayFoodMenu().
+
+
+// 4. GSAP
+
+function initializeGSAP() {
+
+    if (window.gsap) {
+
+        gsap.from(".hero-content", {
+            duration: 1.2,
+            x: -80,
+            opacity: 0,
+            ease: "power2.out"
+        });
+
+        gsap.from(".hero-emoji", {
+            duration: 1.2,
+            scale: 0.5,
+            opacity: 0,
+            delay: 0.3,
+            ease: "back.out(1.7)"
+        });
+
+        gsap.from(".hero-button", {
+            duration: 0.8,
+            y: 20,
+            opacity: 0,
+            delay: 0.7
+        });
+
+    }
+}
+
+
+// 5. AOS
+
+function initializeAOS() {
+
+    if (window.AOS) {
+
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 80
+        });
+
+    }
+}
+
+
+// 6. COUNTUP.JS
+
+function initializeCountUp() {
+
+    if (window.countUp) {
+
+        const counter =
+            new countUp.CountUp("foodCounter", foodMenu.length, {
+                duration: 2
+            });
+
+        if (!counter.error) {
+            counter.start();
+        } else {
+            console.error(counter.error);
+        }
+
+    }
+
+}
+
+
+// 7. HOVER.CSS
+// Add hvr-grow to buttons in the food card HTML.
+// The CSS library provides the hover animation.
+
+
+// ==========================================
+// INITIALIZE ALL SEVEN LIBRARIES
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    initializeTyped();
+
+    initializeParticles();
+
+    initializeGSAP();
+
+    initializeAOS();
+
+    initializeCountUp();
+
+    console.log("All seven libraries initialized!");
+
+});
+
